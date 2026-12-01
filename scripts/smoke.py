@@ -166,10 +166,15 @@ def capture_search(base, chrome, directory):
     require(payload.startswith(b"\x89PNG\r\n\x1a\n") and len(payload) > 1000, "Missing browser screenshot")
 
 
-def verify(compose, directory, chrome, expected_platform):
-    compose("up", "-d", "--wait", "--wait-timeout", "90", timeout=300)
+def published_address(compose):
     address = compose("port", "yacy", "8090", capture=True).strip()
     require(address.startswith("127.0.0.1:"), f"Unexpected host bind: {address}")
+    return address
+
+
+def verify(compose, directory, chrome, expected_platform):
+    compose("up", "-d", "--wait", "--wait-timeout", "90", timeout=300)
+    address = published_address(compose)
     base = "http://" + address
     wait_for("YaCy status", lambda: fetch(base, "/Status.html"))
     settings = assert_private(compose)
@@ -214,6 +219,9 @@ def verify(compose, directory, chrome, expected_platform):
     # Keep the source offline during the persistence test.
     compose("stop", "sample-site")
     compose("restart", "yacy")
+    restarted_address = published_address(compose)
+    print(f"YaCy host binding before restart: {address}; after: {restarted_address}", flush=True)
+    base = "http://" + restarted_address
     wait_for("YaCy after restart", lambda: fetch(base, "/Status.html"), seconds=300)
     after = inspect_container(compose)
     require(after["started_at"] != before["started_at"], "No YaCy restart was observed")
