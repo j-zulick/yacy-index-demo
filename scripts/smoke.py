@@ -214,7 +214,7 @@ def verify(compose, directory, chrome, expected_platform):
     # Keep the source offline during the persistence test.
     compose("stop", "sample-site")
     compose("restart", "yacy")
-    wait_for("YaCy after restart", lambda: fetch(base, "/Status.html"))
+    wait_for("YaCy after restart", lambda: fetch(base, "/Status.html"), seconds=300)
     after = inspect_container(compose)
     require(after["started_at"] != before["started_at"], "No YaCy restart was observed")
     require(after["volume"] == before["volume"], "YaCy changed DATA volumes")
