@@ -1,0 +1,23 @@
+services:
+  yacy:
+    image: yacy/yacy_search_server@sha256:4077e9d85ea13e3d2a29b63add60b109ccced191bebfc169d422dd50fca44c41
+    command: ["/bin/sh", "/demo/start-yacy.sh"]
+    ports:
+      - "127.0.0.1:${YACY_HOST_PORT-8090}:8090"
+    volumes:
+      - yacy-data:/opt/yacy_search_server/DATA
+      - ./scripts/start-yacy.sh:/demo/start-yacy.sh:ro
+    stop_grace_period: 60s
+
+  sample-site:
+    image: nginx@sha256:0985e772fb9f729e6fa0980da05fca5d9c468e870eed43071545afa9d2e27d94
+    volumes:
+      - ./sample-site:/usr/share/nginx/html:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+volumes:
+  yacy-data:

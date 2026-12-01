@@ -1,0 +1,4 @@
+__pycache__/
+proof/observed/
+yacy-hit.json
+yacy-miss.json
