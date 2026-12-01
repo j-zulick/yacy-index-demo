@@ -1,0 +1,58 @@
+{
+  "verified_at_utc": "2026-12-01T20:40:26+00:00",
+  "platform": "linux/amd64",
+  "image": "yacy/yacy_search_server@sha256:4077e9d85ea13e3d2a29b63add60b109ccced191bebfc169d422dd50fca44c41",
+  "image_id": "sha256:66af8b6e03bf527a9f33a9262721c2105bb965aedf5ceb1e6814e91fc5cd0ee7",
+  "network": {
+    "network.unit.definition": "defaults/yacy.network.intranet.unit",
+    "network.unit.name": "intranet",
+    "network.unit.domain": "local",
+    "network.unit.dht": "false",
+    "allowDistributeIndex": "false",
+    "allowReceiveIndex": "false",
+    "allowReceiveIndex.search": "false"
+  },
+  "crawl": {
+    "start_url": "http://sample-site/",
+    "depth": 1,
+    "max_pages": 3
+  },
+  "expected_indexed_urls": [
+    "http://sample-site/",
+    "http://sample-site/desk-lamp.html",
+    "http://sample-site/tool-tray.html"
+  ],
+  "observed_indexed_urls": [
+    "http://sample-site/",
+    "http://sample-site/desk-lamp.html",
+    "http://sample-site/tool-tray.html"
+  ],
+  "hit": {
+    "query": "orchidlamp",
+    "total_results": 1,
+    "urls": [
+      "http://sample-site/desk-lamp.html"
+    ]
+  },
+  "miss": {
+    "query": "volcanocanoe",
+    "total_results": 0,
+    "urls": []
+  },
+  "restart": {
+    "same_data_volume": true,
+    "fixture_stopped": true,
+    "recrawled": false,
+    "hit": {
+      "query": "orchidlamp",
+      "total_results": 1,
+      "urls": [
+        "http://sample-site/desk-lamp.html"
+      ]
+    }
+  },
+  "ci": {
+    "url": "https://github.com/j-zulick/yacy-index-demo/actions/runs/46740104305",
+    "commit": "55ae5c544f5f33bb6572f5562304bfe49115df06"
+  }
+}
