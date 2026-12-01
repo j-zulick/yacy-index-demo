@@ -2,7 +2,6 @@
 """Verify a fresh demo stack, then remove only that stack and its volume."""
 
 import argparse
-import base64
 from datetime import datetime, timezone
 import http.client
 import json
@@ -15,7 +14,14 @@ import tempfile
 import time
 from urllib.error import URLError
 from urllib.parse import urlencode
-from urllib.request import build_opener, ProxyHandler, Request
+from urllib.request import (
+    HTTPBasicAuthHandler,
+    HTTPDigestAuthHandler,
+    HTTPPasswordMgrWithDefaultRealm,
+    build_opener,
+    ProxyHandler,
+    Request,
+)
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,8 +41,13 @@ PRIVATE_SETTINGS = {
     "allowReceiveIndex.search": "false",
 }
 # These are the public defaults of the pinned demo image.
-AUTH = "Basic " + base64.b64encode(b"admin:yacy").decode("ascii")
-HTTP = build_opener(ProxyHandler({}))
+PASSWORDS = HTTPPasswordMgrWithDefaultRealm()
+PASSWORD_ORIGINS = set()
+HTTP = build_opener(
+    ProxyHandler({}),
+    HTTPBasicAuthHandler(PASSWORDS),
+    HTTPDigestAuthHandler(PASSWORDS),
+)
 
 
 def require(condition, message):
@@ -61,7 +72,10 @@ def fetch(base, path, params=None, *, post=False):
     if data is not None and not post:
         path += "?" + data.decode("ascii")
         data = None
-    headers = {"Authorization": AUTH, "Referer": base + "/CrawlStartExpert.html"} if post else {}
+    if base not in PASSWORD_ORIGINS:
+        PASSWORDS.add_password(None, base + "/", "admin", "yacy")
+        PASSWORD_ORIGINS.add(base)
+    headers = {"Referer": base + "/CrawlStartExpert.html"} if post else {}
     with HTTP.open(Request(base + path, data=data, headers=headers), timeout=12) as response:
         return response.read()
 
