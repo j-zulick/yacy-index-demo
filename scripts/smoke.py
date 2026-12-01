@@ -74,7 +74,7 @@ def wait_for(label, check, *, seconds=120):
             last = check()
             if last:
                 return last
-        except (URLError, http.client.HTTPException, TimeoutError, json.JSONDecodeError) as error:
+        except (URLError, http.client.HTTPException, ConnectionResetError, TimeoutError, json.JSONDecodeError) as error:
             last = error
         time.sleep(2)
     raise RuntimeError(f"Timed out waiting for {label}. Last observation: {last!r}")
