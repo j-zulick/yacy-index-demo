@@ -73,3 +73,7 @@ Replace the contents of the mounted `sample-site/` directory with a small static
 ## References
 
 [YaCy image and Docker setup](https://yacy.net/download_installation/) · [Pinned image manifest](https://hub.docker.com/layers/yacy/yacy_search_server/latest/images/sha256-00b3d9c11891f3b01361568a13da471466a855f97e837352f2f0fb1d88d642a9) · [Crawler API](https://yacy.net/api/crawler/) · [Solr index schema](https://yacy.net/dev/solr-schema/)
+
+## License
+
+The files in this repository are released under the [MIT License](LICENSE). The YaCy and nginx containers are upstream software and keep their own licenses (see [YaCy](https://github.com/yacy/yacy_search_server#license) and [nginx](https://github.com/nginx/nginx/blob/master/LICENSE)).
